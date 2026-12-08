@@ -90,4 +90,17 @@ class Account extends Model
             + (float) $totalTransferIn
             - (float) $totalTransferOut;
     }
+
+    /**
+     * Relasi ke target tabungan yang menggunakan rekening ini.
+     */
+    public function savingsTargets(): HasMany
+    {
+        return $this->hasMany(
+            SavingsTarget::class,
+            'linked_account_id'
+        );
+    }
+
+
 }

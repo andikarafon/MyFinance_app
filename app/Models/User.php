@@ -52,5 +52,24 @@ class User extends Authenticatable
     {
         return $this->hasMany(Budget::class);
     }
+
+    /**
+     * Relasi ke seluruh target tabungan.
+     */
+    public function savingsTargets(): HasMany
+    {
+        return $this->hasMany(SavingsTarget::class);
+    }
+
+    /**
+     * Relasi ke seluruh entri tabungan yang dibuat.
+     */
+    public function savingsTargetEntries(): HasMany
+    {
+        return $this->hasMany(
+            SavingsTargetEntry::class,
+            'created_by'
+        );
+    }
     
 }

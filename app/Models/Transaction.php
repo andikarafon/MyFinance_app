@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Transaction extends Model
 {
@@ -86,4 +87,15 @@ class Transaction extends Model
     {
         return $query->where('type', 'transfer');
     }
+
+    /**
+     * Relasi ke alokasi transfer untuk Savings Target.
+     */
+    public function savingsTargetTransferAllocations(): HasMany
+    {
+        return $this->hasMany(
+            SavingsTargetTransferAllocation::class
+        );
+    }
+    
 }
